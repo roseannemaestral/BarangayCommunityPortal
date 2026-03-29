@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Notifications</title>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+   <style>
+      body {
+         overflow-x: hidden;
+         background: #f8f9fa;
+      }
+
+      .sidebar {
+         height: 100vh;
+         background: #0d2c54;
+         color: white;
+         padding-top: 20px;
+      }
+
+      .sidebar a {
+         color: white;
+         display: block;
+         padding: 12px 20px;
+         text-decoration: none;
+      }
+
+      .sidebar a:hover {
+         background: #1e3c72;
+      }
+
+      .card:hover {
+         transform: translateY(-5px);
+         transition: 0.3s;
+      }
+   </style>
+</head>
+<body>
+
+<div class="container-fluid">
+   <div class="row">
+
+      <div class="col-md-2 sidebar">
+         <h4 class="text-center">Barangay System</h4>
+         <hr>
+         <a href="../main/dashboard.html">Dashboard</a>
+         <a href="../residents/index.html">Residents</a>
+         <a href="../admin/index.html">Admin</a>
+         <a href="../request/index.html">Requests</a>
+         <a href="../household/index.html">House Hold</a>
+         <a href="../notification/index.html">Notification</a>
+         <a href="../main/frontpage.html">Logout</a>
+      </div>
+
+      <div class="col-md-10 p-4">
+
+         <div class="d-flex justify-content-between mb-4">
+            <h3>Notifications</h3>
+            <span>Manage Notifications</span>
+         </div>
+
+         <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+               <form id="form-notification" class="row g-3">
+                  <div class="col-md-6">
+                     <input type="text" id="notification_title" class="form-control" placeholder="Title" required>
+                  </div>
+                  <div class="col-md-6">
+                     <input type="text" id="notification_type" class="form-control" placeholder="Type" required>
+                  </div>
+                  <div class="col-12">
+                     <textarea id="notification_message" class="form-control" placeholder="Message" required></textarea>
+                  </div>
+                  <div class="col-md-3">
+                     <input type="date" id="date_created" class="form-control" required>
+                  </div>
+                  <div class="col-md-3">
+                     <input type="time" id="time_created" class="form-control" required>
+                  </div>
+                  <div class="col-md-3">
+                     <input type="text" id="posted_by" class="form-control" placeholder="Posted By" required>
+                  </div>
+                  <div class="col-md-3">
+                     <input type="number" id="admin_id" class="form-control" placeholder="Admin ID" required>
+                  </div>
+                  <div class="col-md-6">
+                     <input type="number" id="resident_no" class="form-control" placeholder="Resident No" required>
+                  </div>
+                  <div class="col-12">
+                     <button type="submit" class="btn btn-primary mt-2">Add Notification</button>
+                  </div>
+               </form>
+            </div>
+         </div>
+
+         <div class="card shadow-sm">
+            <div class="card-body">
+               <table class="table table-bordered table-striped">
+                  <thead class="table-dark">
+                     <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Message</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Posted By</th>
+                        <th>Admin ID</th>
+                        <th>Resident No</th>
+                        <th>Action</th>
+                     </tr>
+                  </thead>
+                  <tbody id="tbl_notification"></tbody>
+               </table>
+            </div>
+         </div>
+
+      </div>
+   </div>
+</div>
+
+<div class="modal" id="mdl_delete">
+   <div class="modal-dialog">
+      <div class="modal-content">
+         <div class="modal-body">
+            <p>Are you sure you want to delete this notification?</p>
+            <input type="hidden" id="txt_deleteID">
+            <button class="btn btn-danger" onclick="delete_Notification()">Yes</button>
+            <button class="btn btn-primary" data-bs-dismiss="modal">No</button>
+         </div>
+      </div>
+   </div>
+</div>
+
+<div class="modal" id="mdl_edit">
+   <div class="modal-dialog">
+      <div class="modal-content">
+         <div class="modal-body">
+            <input type="hidden" id="edit_id">
+            <input type="text" id="edit_notification_title" class="form-control mb-2">
+            <textarea id="edit_notification_message" class="form-control mb-2"></textarea>
+            <input type="text" id="edit_notification_type" class="form-control mb-2">
+            <input type="date" id="edit_date_created" class="form-control mb-2">
+            <input type="time" id="edit_time_created" class="form-control mb-2">
+            <input type="text" id="edit_posted_by" class="form-control mb-2">
+            <input type="number" id="edit_admin_id" class="form-control mb-2">
+            <input type="number" id="edit_resident_no" class="form-control mb-2">
+            <button class="btn btn-primary" onclick="updateNotification()">Update</button>
+         </div>
+      </div>
+   </div>
+</div>
+
+<script src="notification.js"></script>
+<script>
+   $(document).ready(function(){
+      get_notifications();
+      $("#form-notification").submit(function(e){
+         e.preventDefault();
+         addNotification();
+      });
+   });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Residents</title>
+
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+   <style>
+      body {
+         overflow-x: hidden;
+         background: #f8f9fa;
+      }
+
+      .sidebar {
+         height: 100vh;
+         background: #0d2c54;
+         color: white;
+         padding-top: 20px;
+      }
+
+      .sidebar a {
+         color: white;
+         display: block;
+         padding: 12px 20px;
+         text-decoration: none;
+      }
+
+      .sidebar a:hover {
+         background: #1e3c72;
+      }
+
+      .card:hover {
+         transform: translateY(-5px);
+         transition: 0.3s;
+      }
+
+      .table-responsive {
+         overflow-x: auto;
+      }
+   </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+   <div class="row">
+
+      <div class="col-md-2 sidebar">
+         <h4 class="text-center">Barangay System</h4>
+         <hr>
+         <a href="../main/dashboard.html">Dashboard</a>
+         <a href="../residents/index.html">Residents</a>
+         <a href="../admin/index.html">Admin</a>
+         <a href="../request/index.html">Requests</a>
+         <a href="../household/index.html">House Hold</a>
+         <a href="../notification/index.html">Notification</a>
+         <a href="../main/frontpage.html">Logout</a>
+      </div>
+
+      <div class="col-md-10 p-4">
+
+         <div class="d-flex justify-content-between mb-4">
+            <h3>Residents</h3>
+            <span>Manage Resident Records</span>
+         </div>
+
+         <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+               <form id="form-resident" class="row g-3">
+
+                  <div class="col-md-4">
+                     <input type="text" id="firstname" class="form-control" placeholder="First Name">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="middlename" class="form-control" placeholder="Middle Name">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="lastname" class="form-control" placeholder="Last Name">
+                  </div>
+
+                  <div class="col-md-3">
+                     <input type="date" id="birthdate" class="form-control">
+                  </div>
+                  <div class="col-md-3">
+                     <input type="number" id="age" class="form-control" placeholder="Age">
+                  </div>
+                  <div class="col-md-3">
+                     <input type="text" id="gender" class="form-control" placeholder="Gender">
+                  </div>
+                  <div class="col-md-3">
+                     <input type="text" id="civil_status" class="form-control" placeholder="Civil Status">
+                  </div>
+
+                  <div class="col-md-4">
+                     <input type="text" id="place_of_birth" class="form-control" placeholder="Place of Birth">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="nationality" class="form-control" placeholder="Nationality">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="religion" class="form-control" placeholder="Religion">
+                  </div>
+
+                  <div class="col-md-4">
+                     <input type="text" id="blood_type" class="form-control" placeholder="Blood Type">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="occupation" class="form-control" placeholder="Occupation">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="contact_number" class="form-control" placeholder="Contact Number">
+                  </div>
+
+                  <div class="col-md-4">
+                     <input type="text" id="email" class="form-control" placeholder="Email">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="text" id="username" class="form-control" placeholder="Username">
+                  </div>
+                  <div class="col-md-4">
+                     <input type="password" id="password" class="form-control" placeholder="Password">
+                  </div>
+
+                  <div class="col-md-4">
+                     <input type="text" id="household_no" class="form-control" placeholder="Household No">
+                  </div>
+
+                  <div class="col-12">
+                     <button class="btn btn-primary mt-2">Add Resident</button>
+                  </div>
+
+               </form>
+            </div>
+         </div>
+
+         <div class="card shadow-sm">
+            <div class="card-body table-responsive">
+               <table class="table table-bordered table-striped">
+                  <thead class="table-dark">
+                     <tr>
+                        <th>No</th>
+                        <th>First Name</th>
+                        <th>Middle Name</th>
+                        <th>Last Name</th>
+                        <th>Birthdate</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Civil Status</th>
+                        <th>Place of Birth</th>
+                        <th>Nationality</th>
+                        <th>Religion</th>
+                        <th>Blood Type</th>
+                        <th>Occupation</th>
+                        <th>Contact</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Household No</th>
+                        <th>Action</th>
+                     </tr>
+                  </thead>
+                  <tbody id="tbl_resident"></tbody>
+               </table>
+            </div>
+         </div>
+
+      </div>
+   </div>
+</div>
+
+
+<div class="modal" id="mdl_delete">
+   <div class="modal-dialog">
+      <div class="modal-content">
+         <div class="modal-body">
+            <p>Are you sure you want to delete this record?</p>
+            <input type="hidden" id="txt_deleteID">
+            <button class="btn btn-danger" onclick="delete_Resident()">Yes</button>
+            <button class="btn btn-primary" data-bs-dismiss="modal">No</button>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+<div class="modal" id="mdl_edit">
+   <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+         <div class="modal-body">
+            <input type="hidden" id="edit_id">
+
+            <input type="text" id="edit_firstname" class="form-control mb-2" placeholder="First Name">
+            <input type="text" id="edit_middlename" class="form-control mb-2" placeholder="Middle Name">
+            <input type="text" id="edit_lastname" class="form-control mb-2" placeholder="Last Name">
+            <input type="date" id="edit_birthdate" class="form-control mb-2">
+            <input type="number" id="edit_age" class="form-control mb-2" placeholder="Age">
+            <input type="text" id="edit_gender" class="form-control mb-2" placeholder="Gender">
+            <input type="text" id="edit_civil_status" class="form-control mb-2" placeholder="Civil Status">
+            <input type="text" id="edit_place_of_birth" class="form-control mb-2" placeholder="Place of Birth">
+            <input type="text" id="edit_nationality" class="form-control mb-2" placeholder="Nationality">
+            <input type="text" id="edit_religion" class="form-control mb-2" placeholder="Religion">
+            <input type="text" id="edit_blood_type" class="form-control mb-2" placeholder="Blood Type">
+            <input type="text" id="edit_occupation" class="form-control mb-2" placeholder="Occupation">
+            <input type="text" id="edit_contact" class="form-control mb-2" placeholder="Contact Number">
+            <input type="text" id="edit_email" class="form-control mb-2" placeholder="Email">
+            <input type="text" id="edit_username" class="form-control mb-2" placeholder="Username">
+            <input type="text" id="edit_household_no" class="form-control mb-2" placeholder="Household No">
+
+            <button class="btn btn-primary" onclick="updateResident()">Update</button>
+         </div>
+      </div>
+   </div>
+</div>
+
+<script src="residents.js"></script>
+
+<script>
+   get_residents();
+
+   $("#form-resident").submit(function(e){
+      e.preventDefault();
+      addResident();
+   });
+</script>
+
+</body>
+</html>
